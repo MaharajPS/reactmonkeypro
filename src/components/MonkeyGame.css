@@ -1,0 +1,299 @@
+.game-container {
+  width: 100%;
+  max-width: 500px;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.game-header {
+  background: rgba(0, 0, 0, 0.3);
+  padding: 20px;
+  text-align: center;
+  color: white;
+}
+
+.game-header h1 {
+  font-size: 28px;
+  margin-bottom: 10px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.stats {
+  display: flex;
+  justify-content: space-around;
+  gap: 20px;
+}
+
+.stat {
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.stat span {
+  color: #ddd;
+}
+
+.stat strong {
+  color: #ffff00;
+  font-size: 20px;
+  display: block;
+}
+
+/* Game Board */
+.game-board {
+  flex: 1;
+  position: relative;
+  background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lanes {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  top: 0;
+  left: 0;
+}
+
+.lane {
+  flex: 1;
+  border-right: 2px dashed #555;
+  background: linear-gradient(
+    to bottom,
+    rgba(100, 100, 100, 0.1) 0%,
+    rgba(100, 100, 100, 0.1) 100%
+  );
+}
+
+.lane:last-child {
+  border-right: none;
+}
+
+/* Obstacles (Coconuts) */
+.obstacle {
+  position: absolute;
+  font-size: 40px;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateX(-50%);
+  animation: bounce 0.6s infinite alternate;
+}
+
+/* Coins */
+.coin {
+  position: absolute;
+  font-size: 35px;
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateX(-50%);
+  animation: spin 1s infinite linear;
+}
+
+/* Monkey Player */
+.monkey {
+  position: absolute;
+  bottom: 10%;
+  font-size: 50px;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateX(-50%);
+  animation: float 1s ease-in-out infinite;
+  z-index: 100;
+  transition: left 0.2s ease;
+}
+
+/* Animations */
+@keyframes bounce {
+  0% {
+    transform: translateX(-50%) scaleY(1);
+  }
+  100% {
+    transform: translateX(-50%) scaleY(0.95);
+  }
+}
+
+@keyframes spin {
+  0% {
+    transform: translateX(-50%) rotate(0deg);
+  }
+  100% {
+    transform: translateX(-50%) rotate(360deg);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateX(-50%) translateY(0);
+  }
+  50% {
+    transform: translateX(-50%) translateY(-10px);
+  }
+}
+
+/* Controls */
+.controls {
+  display: flex;
+  gap: 10px;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.3);
+  justify-content: center;
+}
+
+.btn {
+  padding: 12px 24px;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.btn-left,
+.btn-right {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  width: 120px;
+}
+
+.btn-left:hover,
+.btn-right:hover {
+  transform: scale(1.05);
+  box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+}
+
+.btn-left:active,
+.btn-right:active {
+  transform: scale(0.95);
+}
+
+/* Game Over Modal */
+.game-over-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease;
+}
+
+.modal-content {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 40px;
+  border-radius: 20px;
+  text-align: center;
+  color: white;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  animation: slideUp 0.3s ease;
+}
+
+.modal-content h2 {
+  font-size: 32px;
+  margin-bottom: 20px;
+}
+
+.final-stats {
+  margin: 20px 0;
+  font-size: 18px;
+}
+
+.final-stats p {
+  margin: 10px 0;
+}
+
+.final-stats strong {
+  color: #ffff00;
+  font-size: 24px;
+}
+
+.btn-restart {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  color: white;
+  padding: 15px 40px;
+  font-size: 18px;
+  margin-top: 20px;
+}
+
+.btn-restart:hover {
+  transform: scale(1.05);
+  box-shadow: 0 5px 20px rgba(245, 87, 108, 0.4);
+}
+
+/* Instructions */
+.instructions {
+  background: rgba(0, 0, 0, 0.5);
+  padding: 10px;
+  text-align: center;
+  color: #ddd;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(50px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+  .game-container {
+    border-radius: 0;
+    max-width: 100%;
+    height: 100vh;
+  }
+
+  .game-header h1 {
+    font-size: 24px;
+  }
+
+  .btn-left,
+  .btn-right {
+    width: 100px;
+    padding: 10px 16px;
+    font-size: 14px;
+  }
+
+  .instructions {
+    font-size: 11px;
+  }
+}
